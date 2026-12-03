@@ -38,8 +38,8 @@ Student-Mark-System/
 - Search students based on marks
 - Manage academic data using MySQL
 
-Output:[
-  http://localhost:8080](https://studentmarkmanagementsystem-production-1d777f8e.up.railway.app/)
+live cloud deployment:
+  https://studentmarkmanagementsystem-production-1d777f8e.up.railway.app/
 
 
 
