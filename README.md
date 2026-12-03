@@ -38,8 +38,7 @@ Student-Mark-System/
 - Search students based on marks
 - Manage academic data using MySQL
 
-## Screenshots
-Screenshots of the project are available in the repository.
+<img width="1872" height="926" alt="Screenshot 2026-12-02 152953" src="https://github.com/user-attachments/assets/50fbc79d-f1f2-4bab-b333-dee9c19a2a9f" />
+<img width="1822" height="860" alt="Screenshot 2026-12-03 141344" src="https://github.com/user-attachments/assets/7d20e2de-5b43-48fb-9f19-10ba4ea611da" />
 
-## Author
-Vivek Gupta
+
