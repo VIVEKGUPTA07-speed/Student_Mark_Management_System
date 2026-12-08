@@ -10,10 +10,13 @@ CREATE TABLE IF NOT EXISTS StudentMarks (
     ExamDate    DATE         NOT NULL
 );
 
+-- If the table already exists WITHOUT the USN column, run this once:
+-- ALTER TABLE StudentMarks ADD COLUMN USN VARCHAR(15) NOT NULL DEFAULT '' AFTER StudentID;
 
-INSERT INTO StudentMarks (StudentName, Subject, Marks, ExamDate) VALUES
-('Asha Rao',   'Maths',   92, '2026-03-10'),
-('Ravi Kumar', 'Maths',   58, '2026-03-10'),
-('Meena S',    'Physics', 76, '2026-03-12'),
-('Karthik B',  'Physics', 35, '2026-03-12'),
-('Divya N',    'Chemistry', 81, '2026-03-15');
+-- sample data (optional)
+INSERT INTO StudentMarks (USN, StudentName, Subject, Marks, ExamDate) VALUES
+('4AL24CS217', 'Rahul',  'Kannada',   78, '2026-03-10'),
+('4AL24CS218', 'Abc',    'Kannada',   78, '2026-03-10'),
+('4AL24CS123', 'Akash',  'English',   78, '2026-03-12'),
+('4AL24CS189', 'Abc',    'Chemistry', 97, '2026-03-12'),
+('4AL24CS101', 'Divya',  'Maths',     81, '2026-03-15');

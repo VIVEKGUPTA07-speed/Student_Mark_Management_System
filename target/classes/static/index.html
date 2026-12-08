@@ -32,9 +32,7 @@
                 </div>
                 <div class="col-md-4">
                     <div class="input-group">
-                        <select id="reportSubject" class="form-select">
-                            <option value="">Select subject</option>
-                        </select>
+                        <input type="text" id="reportSubject" class="form-control" placeholder="Subject">
                         <button class="btn btn-outline-primary" onclick="reportSubject()">By Subject</button>
                     </div>
                 </div>
@@ -59,8 +57,7 @@
         <table class="table table-striped table-hover align-middle">
             <thead class="table-dark">
             <tr>
-                <th>S.No</th>
-                <th>USN</th>
+                <th>ID</th>
                 <th>Student Name</th>
                 <th>Subject</th>
                 <th>Marks</th>
@@ -86,21 +83,14 @@
                 <form id="markForm" novalidate>
                     <input type="hidden" id="studentId">
                     <div class="mb-3">
-                        <label class="form-label" for="usn">USN</label>
-                        <input type="text" id="usn" class="form-control" maxlength="15" required>
-                        <div class="invalid-feedback">USN is required (letters and digits only).</div>
-                    </div>
-                    <div class="mb-3">
                         <label class="form-label" for="studentName">Student Name</label>
                         <input type="text" id="studentName" class="form-control" maxlength="100" required>
-                        <div class="invalid-feedback">Student name is required (letters only).</div>
+                        <div class="invalid-feedback">Student name is required.</div>
                     </div>
                     <div class="mb-3">
                         <label class="form-label" for="subject">Subject</label>
-                        <select id="subject" class="form-select" required>
-                            <option value="">Select subject</option>
-                        </select>
-                        <div class="invalid-feedback">Please select a subject.</div>
+                        <input type="text" id="subject" class="form-control" maxlength="50" required>
+                        <div class="invalid-feedback">Subject is required.</div>
                     </div>
                     <div class="mb-3">
                         <label class="form-label" for="marks">Marks (0 - 100)</label>

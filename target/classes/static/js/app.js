@@ -5,52 +5,13 @@ let deleteModal;
 let deleteId = null;
 let currentList = [];
 
-// subjects shown in both dropdowns (edit this list to match your syllabus)
-const SUBJECTS = ['AI', 'TOC', 'Springboot', 'Maths', 'Physics', 'Chemistry', 'Kannada', 'English'];
-
 document.addEventListener('DOMContentLoaded', () => {
     markModal = new bootstrap.Modal(document.getElementById('markModal'));
     deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
     // exam date cannot be in the future
     document.getElementById('examDate').max = new Date().toISOString().split('T')[0];
-    fillSubjectDropdowns();
-    setupInputValidation();
     loadAll();
 });
-
-// fill both subject dropdowns (form + report filter)
-function fillSubjectDropdowns() {
-    ['subject', 'reportSubject'].forEach(id => {
-        const select = document.getElementById(id);
-        SUBJECTS.forEach(s => {
-            const opt = document.createElement('option');
-            opt.value = s;
-            opt.textContent = s;
-            select.appendChild(opt);
-        });
-    });
-}
-
-// Student name: only A-Z / a-z; USN: only letters and digits.
-// Wrong characters are blocked while typing, not checked at the end.
-function setupInputValidation() {
-    restrictInput(document.getElementById('studentName'), /[^A-Za-z]/);
-    restrictInput(document.getElementById('usn'), /[^A-Za-z0-9]/);
-}
-
-function restrictInput(input, badChar) {
-    // stops a wrong character before it appears in the box
-    input.addEventListener('beforeinput', (e) => {
-        if (e.data && badChar.test(e.data)) {
-            e.preventDefault();
-        }
-    });
-    // safety net for paste, drag-drop and some mobile keyboards
-    input.addEventListener('input', () => {
-        const g = new RegExp(badChar.source, 'g');
-        input.value = input.value.replace(g, '');
-    });
-}
 
 // ---------- helper functions ----------
 
@@ -94,15 +55,12 @@ function renderTable(list) {
     currentList = list;
     const body = document.getElementById('markTable');
     if (list.length === 0) {
-        body.innerHTML = '<tr><td colspan="8" class="text-center text-muted">No records found</td></tr>';
+        body.innerHTML = '<tr><td colspan="7" class="text-center text-muted">No records found</td></tr>';
         return;
     }
-    // index + 1 gives a serial number (1, 2, 3...) that never has gaps.
-    // m.studentId (the real database ID) is still used for Edit and Delete.
-    body.innerHTML = list.map((m, index) =>
+    body.innerHTML = list.map(m =>
         '<tr>' +
-        '<td>' + (index + 1) + '</td>' +
-        '<td>' + escapeHtml(m.usn || '') + '</td>' +
+        '<td>' + m.studentId + '</td>' +
         '<td>' + escapeHtml(m.studentName) + '</td>' +
         '<td>' + escapeHtml(m.subject) + '</td>' +
         '<td>' + m.marks + '</td>' +
@@ -143,8 +101,8 @@ function reportThreshold() {
 }
 
 function reportSubject() {
-    const v = document.getElementById('reportSubject').value;
-    if (v === '') return showAlert('Select a subject first', 'warning');
+    const v = document.getElementById('reportSubject').value.trim();
+    if (v === '') return showAlert('Enter a subject first', 'warning');
     runReport('subject', { subject: v }, 'Subject report: ' + v);
 }
 
@@ -171,7 +129,6 @@ async function openEditModal(id) {
         const form = document.getElementById('markForm');
         form.classList.remove('was-validated');
         document.getElementById('studentId').value = m.studentId;
-        document.getElementById('usn').value = m.usn || '';
         document.getElementById('studentName').value = m.studentName;
         document.getElementById('subject').value = m.subject;
         document.getElementById('marks').value = m.marks;
@@ -192,9 +149,8 @@ async function saveMark() {
 
     const id = document.getElementById('studentId').value;
     const data = {
-        usn: document.getElementById('usn').value.trim(),
         studentName: document.getElementById('studentName').value.trim(),
-        subject: document.getElementById('subject').value,
+        subject: document.getElementById('subject').value.trim(),
         marks: Number(document.getElementById('marks').value),
         examDate: document.getElementById('examDate').value
     };
@@ -220,7 +176,7 @@ function openDeleteModal(id) {
     const m = currentList.find(x => x.studentId === id);
     const name = m ? m.studentName : 'this student';
     document.getElementById('deleteText').textContent =
-        'Are you sure you want to delete the record of ' + name + '?';
+        'Are you sure you want to delete the record of ' + name + ' (ID ' + id + ')?';
     deleteModal.show();
 }
 

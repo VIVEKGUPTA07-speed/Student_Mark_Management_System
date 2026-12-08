@@ -72,7 +72,7 @@ public class MarkServiceImpl implements MarkService {
         if (limit == null || limit < 1) {
             throw new IllegalArgumentException("limit must be at least 1");
         }
-        return toDTOList(repository.findTopNByOrderByMarksDesc(PageRequest.of(0, limit)));
+        return toDTOList(repository.findAllByOrderByMarksDesc(PageRequest.of(0, limit)));
     }
 
     // ---------- helper methods ----------

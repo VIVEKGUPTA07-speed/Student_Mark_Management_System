@@ -97,8 +97,7 @@ function renderTable(list) {
         body.innerHTML = '<tr><td colspan="8" class="text-center text-muted">No records found</td></tr>';
         return;
     }
-    // index + 1 gives a serial number (1, 2, 3...) that never has gaps.
-    // m.studentId (the real database ID) is still used for Edit and Delete.
+    // index + 1 = serial number without gaps; m.studentId (real DB id) is kept for Edit/Delete
     body.innerHTML = list.map((m, index) =>
         '<tr>' +
         '<td>' + (index + 1) + '</td>' +
