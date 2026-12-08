@@ -146,7 +146,7 @@ student-mark-system/
 3. Create the database `student_marks_db` (see above).
 4. Add your local MySQL connection details to `application.properties`.
 5. Run `StudentMarkApplication.java`.
-6. Visit `http://localhost:8080/` in your browser.
+6. Visit [`http://localhost:8080/`](http://localhost:8080/) in your browser.
 
 ## Screenshots
 
