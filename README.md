@@ -4,7 +4,7 @@ A full-stack web application to **add, view, update, delete and analyse student 
 
 ## 🌐 Live Demo
 
-🚀 **Live Application:** [[Student Mark Management System](https://studentmarkmanagementsystem-production-0c467ea8.up.railway.app/)](https://studentmarkmanagementsystem-production-0c467ea8.up.railway.app/)
+🚀 **Live Application:** (https://studentmarkmanagementsystem-production-0c467ea8.up.railway.app/)
 
 Experience the deployed Student Mark Management System online.
 
@@ -281,7 +281,7 @@ All errors are returned as JSON with a consistent structure.
 
 ---
 
-**Live Project:** [[Student Mark Management System](https://studentmarkmanagementsystem-production-0c467ea8.up.railway.app/)](https://studentmarkmanagementsystem-production-0c467ea8.up.railway.app/)
+**Live Project:** (https://studentmarkmanagementsystem-production-0c467ea8.up.railway.app/)
 
 ## 👤 Author
 
