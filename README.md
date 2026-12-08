@@ -1,6 +1,6 @@
 # Student Mark Management System
 
-🔗 **Live Demo:** YOUR_NEW_LINK
+🔗 **Live Demo:** studentmarkmanagementsystem-production-1d777f8e.up.railway.app
 
 A full-stack web application for managing student examination records, built with Java, Spring Boot, REST APIs, MySQL, HTML, CSS, Bootstrap, and JavaScript. Users can create, view, edit, remove, and search marks through a clean interface, and generate reports for minimum marks, subjects, and top performers.
 
@@ -163,11 +163,11 @@ student-mark-system/
 
 The application is hosted on **Railway** with a Spring Boot backend and a MySQL database.
 
-🔗 YOUR_NEW_LINK
+🔗 studentmarkmanagementsystem-production-1d777f8e.up.railway.app
 
 ## Author
 
-**YOUR NAME**
+**Vivek Gupta**
 GitHub: [github.com/VIVEKGUPTA07-speed](https://github.com/VIVEKGUPTA07-speed)
 
 This project demonstrates full-stack web development, REST API design, database integration, CRUD operations, data validation, and report generation using Spring Boot and MySQL.
