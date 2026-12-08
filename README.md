@@ -150,14 +150,13 @@ student-mark-system/
 
 ## Screenshots
 
-### Application Interface
+<img width="1798" height="913" alt="Addingstudentsdetails" src="https://github.com/user-attachments/assets/9aa1d871-50c5-4293-a121-e491c6254ed9" />
 
-| Screen | Preview |
-|---|---|
-| Dashboard | ![Dashboard](screenshots/dashboard.png) |
-| Add Student | ![Add Student](screenshots/add-student.png) |
+<img width="1797" height="752" alt="FindingSubject" src="https://github.com/user-attachments/assets/ea0ddfa3-f366-4d99-b084-786ea04fe977" />
 
-*(More screenshots coming soon)*
+<img width="1872" height="892" alt="MinimumMarks" src="https://github.com/user-attachments/assets/32cb9ef0-ff11-4c1f-ba37-b9303fbcf116" />
+
+<img width="1857" height="915" alt="TopscoreStudent" src="https://github.com/user-attachments/assets/55143e98-b4aa-4338-a6a6-b87f468d6b68" />
 
 ## Deployment
 
